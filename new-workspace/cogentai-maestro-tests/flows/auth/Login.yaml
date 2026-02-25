@@ -1,0 +1,14 @@
+appId: https://dev.cogentai.labs/
+---
+- runFlow: ../common/launch.yaml
+
+- assertVisible: "Email / Username"
+- tapOn: "Email / Username"
+- inputText: ${COGENTAI_USERNAME}
+
+- tapOn: "Password"
+- inputText: ${COGENTAI_PASSWORD}
+
+- tapOn: "Log in"
+
+- assertVisible: "How can I help today ?"

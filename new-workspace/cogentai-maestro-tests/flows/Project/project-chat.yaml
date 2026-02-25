@@ -1,0 +1,48 @@
+url: https://dev.cogentai.labs/
+---
+- launchApp
+
+- tapOn:
+    id: Projects
+- assertVisible: Sales-Tariff-Role
+- tapOn: Sales-Tariff-Role
+
+- tapOn: Tools
+- assertVisible: Visualize
+- tapOn: Visualize
+
+# Wait for the first response to finish and the input to be ready again
+- assertVisible:
+    id: "chat-input-field"
+
+# Ask second question
+- tapOn:
+    id: "chat-input-field"
+- inputText: "What is the current stock level for each non-finished product?"
+- tapOn:
+    id: Send message
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

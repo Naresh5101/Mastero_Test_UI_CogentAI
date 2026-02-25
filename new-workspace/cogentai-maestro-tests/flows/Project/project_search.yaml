@@ -1,0 +1,26 @@
+appId: https://dev.cogentai.labs/
+---
+- runFlow:
+    when:
+      notVisible: "How can I help today ?"
+    file: ../auth/login.yaml
+
+# Step 1: Ensure Projects page is visible
+- assertVisible: "Projects"
+
+- tapOn:
+    id: Projects
+
+# Step 2: Tap on search input
+- tapOn:
+    text: "Search projects..."
+
+# Step 3: Enter search text
+- inputText: "Tariff- role access"
+
+# Step 4: Verify matching project appears
+- assertVisible: "Tariff- role access"
+
+# Step 5: Verify non-matching project is hidden
+- assertNotVisible: "PowerBi"
+

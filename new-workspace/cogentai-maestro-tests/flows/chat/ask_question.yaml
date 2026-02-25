@@ -1,0 +1,11 @@
+appId: https://dev.cogentai.labs/
+---
+- tapOn:
+    id: chat-input-field
+
+- inputText: ${QUESTION}
+
+- tapOn:
+    id: Send message
+
+- assertVisible: ${QUESTION}

@@ -1,0 +1,4 @@
+appId: https://dev.cogentai.labs/
+---
+- launchApp:
+    clearState: true

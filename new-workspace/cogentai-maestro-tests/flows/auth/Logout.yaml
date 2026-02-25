@@ -1,0 +1,10 @@
+appId: https://dev.cogentai.labs/
+---
+# Open profile / user menu
+- tapOn: "Naresh" # or avatar icon text/id
+
+# Click logout
+- tapOn: "Log out"
+
+# Validate logout success
+- assertVisible: "Email / Username"

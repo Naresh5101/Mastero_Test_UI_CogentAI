@@ -1,0 +1,6 @@
+appId: https://dev.cogentai.labs/
+---
+- runFlow:
+    when:
+      visible: "Accept All Cookies"
+    file: ./accept_cookies_action.yaml

@@ -1,0 +1,23 @@
+appId: https://dev.cogentai.labs/
+---
+# Step 1: Login first
+- runFlow: ../auth/login.yaml
+- runFlow: ../common/accept_cookies.yaml
+
+# Step 2: Verify new chat landing screen
+- assertVisible: "How can I help today ?"
+
+# Step 3: Verify input field
+- assertVisible:
+    id: chat-input-field
+
+# Step 4: Ask a question
+- tapOn:
+    id: chat-input-field
+- inputText: "What is a database?"
+
+# Step 5: Send message
+- pressKey: Enter
+
+# Step 6: Verify question appears
+- assertVisible: "What is a database?"

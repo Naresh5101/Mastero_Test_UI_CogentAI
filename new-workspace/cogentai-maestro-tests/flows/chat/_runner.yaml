@@ -1,0 +1,5 @@
+appId: https://dev.cogentai.labs/
+---
+- runFlow: ./auth/login.yaml
+- runFlow: ./chat/new_chat_ask_question.yaml
+- runFlow: ./chat/logout_relogin.yaml

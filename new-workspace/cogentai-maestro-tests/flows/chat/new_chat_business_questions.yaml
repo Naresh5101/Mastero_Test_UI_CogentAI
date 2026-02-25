@@ -1,0 +1,76 @@
+appId: https://dev.cogentai.labs/
+---
+# Ensure user is logged in
+- runFlow:
+    when:
+      notVisible:
+        id: chat-input-field
+    file: ../auth/login.yaml
+
+- assertVisible: "How can I help today ?"
+
+# -----------------------------
+# SUPPLY CHAIN / TARIFF
+# -----------------------------
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "Show me the top 5 sourced components with the highest actual tariff rates in the last quarter."
+
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "Calculate the weighted average landed cost for part number CMP-1234 using FIFO costing."
+
+# -----------------------------
+# SALES & PIPELINE
+# -----------------------------
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "List the customer segments most exposed to part number WINX-5678 based on current sales pipeline."
+
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "Provide a summary of sales opportunities by region and opportunity status for the past 6 months."
+
+# -----------------------------
+# INVENTORY & PROCUREMENT
+# -----------------------------
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "What is the current stock level and total cost value for finished goods in the East region?"
+
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "Show the expected delivery dates and quantities for purchase orders from suppliers in China."
+
+# -----------------------------
+# RETURNS & COMPLIANCE
+# -----------------------------
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "Identify all return transactions linked to sourced items with valid CBP entry numbers in the last year."
+
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "Calculate the refund payout amounts for destroyed inventory lots."
+
+# -----------------------------
+# HR / PEOPLE DATA
+# -----------------------------
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "Provide a summary of active employees by department and location."
+
+- runFlow:
+    file: ./ask_question.yaml
+    env:
+      QUESTION: "List team members assigned to security testing roles."
+  

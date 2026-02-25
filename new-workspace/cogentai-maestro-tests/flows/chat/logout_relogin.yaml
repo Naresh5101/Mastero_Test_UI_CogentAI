@@ -1,0 +1,26 @@
+appId: https://dev.cogentai.labs/
+---
+# Ensure user is logged in first (prevent duplicate login)
+- runFlow:
+    when:
+      notVisible: "How can I help today ?"
+    file: ../auth/login.yaml
+
+# Step 1: Verify logged-in state
+- assertVisible: "How can I help today ?"
+
+# Step 2: Logout
+- runFlow: ../auth/logout.yaml
+
+# Step 3: Verify login page after logout
+- assertVisible: "Email / Username"
+
+# Step 4: Re-login
+- runFlow: ../auth/login.yaml
+
+# Step 5: Verify successful re-login
+- assertVisible: "How can I help today ?"
+
+# Optional: Verify chat input is usable
+- assertVisible:
+    id: chat-input-field
